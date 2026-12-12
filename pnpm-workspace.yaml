@@ -3,6 +3,10 @@ packages:
   - "artifacts/*"
   - "lib/*"
 
+catalog:
+  "@tanstack/react-query": "^5.90.21"
+  zod: "^4.6.6"
+
 minimumReleaseAge: 1440
 
 minimumReleaseAgeExclude:
