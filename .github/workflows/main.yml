@@ -37,7 +37,12 @@ jobs:
 
       - name: Generate Android project
         working-directory: artifacts/qusi-barcelona
-        run: pnpm exec expo prebuild --platform android --clean --non-interactive
+        env:
+          CI: "1"
+        run: |
+          pnpm install --no-frozen-lockfile
+          pnpm exec expo prebuild --platform android --clean
+          pnpm install --no-frozen-lockfile
 
       - name: Build APK
         working-directory: artifacts/qusi-barcelona/android
