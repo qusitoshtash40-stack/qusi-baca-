@@ -40,7 +40,7 @@ jobs:
         env:
           CI: "1"
         run: |
-          pnpm exec expo prebuild --platform android --clean --skip-dependency-update
+          pnpm exec expo prebuild --platform android --clean --skip-dependency-update expo,react,react-native
 
       - name: Install final dependencies
         run: pnpm install --no-frozen-lockfile
