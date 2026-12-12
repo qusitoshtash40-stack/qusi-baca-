@@ -1,0 +1,45 @@
+
+name: Build QUSI BARCELONA APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Enable pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.26.1
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build Android APK
+        working-directory: artifacts/qusi-barcelona
+        run: |
+          pnpm exec expo install --check
+          pnpm exec expo prebuild --platform android --clean
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleRelease
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: QUSI-BARCELONA-APK
+          path: artifacts/qusi-barcelona/android/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
