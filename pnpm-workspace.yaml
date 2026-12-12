@@ -13,9 +13,8 @@ minimumReleaseAgeExclude:
   - "@replit/*"
   - stripe-replit-sync
   - expo
-  - expo-router
-  - expo-web-browser
+  - expo-*
+  - "@expo/*"
   - "@types/react-dom"
   - react-native
-  - react-native-safe-area-context
-  - react-native-screens
+  - react-native-*
