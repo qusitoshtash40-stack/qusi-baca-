@@ -39,9 +39,8 @@ jobs:
         working-directory: artifacts/qusi-barcelona
         env:
           CI: "1"
-          EXPO_NO_INTERACTIVE: "1"
         run: |
-          pnpm exec expo prebuild --platform android --clean
+          pnpm exec expo prebuild --platform android --clean --skip-dependency-update
 
       - name: Install final dependencies
         run: pnpm install --no-frozen-lockfile
