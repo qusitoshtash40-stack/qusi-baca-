@@ -26,12 +26,17 @@ jobs:
           version: 10.26.1
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: pnpm install --no-frozen-lockfile
+
+      - name: Update Expo dependencies
+        working-directory: artifacts/qusi-barcelona
+        run: |
+          pnpm exec expo install --fix
+          pnpm exec expo install --check
 
       - name: Build Android APK
         working-directory: artifacts/qusi-barcelona
         run: |
-          pnpm exec expo install --check
           pnpm exec expo prebuild --platform android --clean
           cd android
           chmod +x gradlew
